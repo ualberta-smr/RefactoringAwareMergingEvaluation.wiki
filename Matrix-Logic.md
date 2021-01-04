@@ -4,7 +4,7 @@
 
 * If the original names are the same and the new names differ, and they are in the same class, then there is a naming conflict.
 * If the original names are different and the new names are the same, and they exist in the same class, then there is a naming conflict.
-* If the original names are the same and the signatures are different, and the new names are different, then they are originally overloaded. This is a naming conflict for overloaded methods. - This one is not implemented.
+* If the original names are the same and the signatures are different, and the new names are different, then they are originally overloaded. This is a naming conflict for overloaded methods.
 
 ## Class Rename
 
