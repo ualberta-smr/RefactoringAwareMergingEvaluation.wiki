@@ -19,7 +19,7 @@
 * If a method does not override another method before the refactoring and the names are the same after the refactoring, and their classes are a super/sub class of each other, then this is an accidental override.
 
 
-## Class Rename
+## Class Rename <- This might not be something we need to check.
 
 * If a class is a sub/super class of another before the refactoring, and their names are the same before the refactoring, but their names are different after the refactoring, then this creates an inheritance conflict.
 * If a class is not a sub/super class of another class before the refactoring and their names are the same after the refactoring, and they are a sub/super class after the refactoring, this is an inheritance conflict.
