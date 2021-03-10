@@ -2,6 +2,20 @@
 
 We are compiling the strategies we are using in this page so we can keep track of the pros and cons for each one. 
 
+# Fine-grained Vs. Coarse-grained
+
+## Fine-grained
+
+We are currently using the fine-grained approach of looking at refactoring operations in each commit between the base and parent commit. 
+
+**Pros:**
+
+* We are able to consider refactoring operations that might not be detected in a coarse-grained approach
+
+**Cons:**
+
+* We need to preserve the ordering of refactoring operations through the commit history
+
 # Dispatch
 
 ## Double Dispatch with Visitor Pattern
