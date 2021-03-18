@@ -26,8 +26,6 @@ We are using double dispatch to determine which logic cell in the matrix to use 
 
 * It is scalable and maintainable. 
 
-* It is easy to read.
-
 **Cons:**
 
 * It is hard to understand. 
