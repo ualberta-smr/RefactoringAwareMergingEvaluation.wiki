@@ -11,11 +11,21 @@
 * If the original class names are the same and the new class names differ, and a package contains both of them, then there is a naming conflict.
 * If the original class names are different and the new class names are the same, and a package contains both of them, then there is a naming conflict.
 
+## Extract Method/Rename Method
+
+* If the renamed method and extracted method are in the same class and have the same signature then there is a naming conflict. 
+
+* If the renamed method and extracted method are in the same class and have the same name but have different signatures then there is accidental overloading. 
+
 # Inheritance Conflict Logic
 
-## Method Rename/Method Rename
+## Rename Method/Rename Method
 
 * If a method does not override another method before the refactoring and the names are the same after the refactoring, and their classes are a super/sub class of each other, then this is an accidental override.
+
+## Extract Method/Rename Method
+
+* If the renamed method and extracted method are in classes that inherit each other and the methods have the same name, then there is an inheritance conflict. If the methods have different signatures, then it is an inheritance overloading conflict. If the methods have the same signature, then it is an accidental override conflict. 
 
 # Dependence Logic
 
@@ -28,3 +38,7 @@
 * If the class of the source method is the same as the class being renamed, then there is ordering dependence.
 
 * If the class of the extracted method is the same as the class being renamed, then there is ordering dependence. 
+
+## Extract Method/Rename Method
+
+* If the original method has the same signature as the source method and they exist in the same class, then there is ordering dependence. 
