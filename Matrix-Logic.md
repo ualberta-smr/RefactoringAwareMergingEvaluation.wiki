@@ -17,6 +17,12 @@
 
 * If the renamed method and extracted method are in the same class and have the same name but have different signatures then there is accidental overloading. 
 
+## Extract Method/Extract Method
+
+* If the extracted methods are in the same class and have the same signature, then there is a naming conflict. 
+
+* If the extracted Methods are in the same class and have the same name but have different signatures, then there is an accidental overload conflict.
+
 # Inheritance Conflict Logic
 
 ## Rename Method/Rename Method
@@ -26,6 +32,16 @@
 ## Extract Method/Rename Method
 
 * If the renamed method and extracted method are in classes that inherit each other and the methods have the same name, then there is an inheritance conflict. If the methods have different signatures, then it is an inheritance overloading conflict. If the methods have the same signature, then it is an accidental override conflict. 
+
+## Extract Method/Extract Method
+
+* If the extracted methods have the same name and are in different classes that have an inheritance relation, then there is an inheritance conflict. If the methods have different signatures, then it is an inheritance overloading conflict. If the methods have the same signature, then it is an accidental override conflict. 
+
+# Overlapping Code Fragment Conflict Logic
+
+## Extract Method/Extract Method
+
+* If the extract method refactorings have the same source method, we need to check for overlapping code fragments. If any code fragment in one extracted method equals a code fragment in the other, then there are overlapping code fragments and performing both refactorings will result in a conflict. 
 
 # Dependence Logic
 
