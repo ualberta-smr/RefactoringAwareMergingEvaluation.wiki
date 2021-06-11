@@ -26,37 +26,35 @@
 
 * If the refactored method signature is the same as the original method signature of the other refactoring, then these are transitive refactoring operations. (For m1->m2 and m3->m4, if equalSignatures(m2,m3) & equalClasses(m2,m3), then m1->m4)
 
-# Rename Class/Move + Rename Method
+# Move + Rename Class/Move + Rename Method
 
 ## Dependence Logic
 
-* If the original class of the method refactoring is the same as the original class of the rename class refactoring, this is ordering dependence.
+* If the original class of the method refactoring is the same as the original class of the class refactoring, this is a case of ordering dependence.  (For m1->m2 & c1->c2, if sameClass(classOf(m1),c1) then classOf(m2) = c2).
 
 ## Simplification Logic
 
 **Combination**
 
-* If the original class of the method refactoring is the same as the original class of the rename class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c1) then classOf(m2) = c2). 
+* If the original class of the method refactoring is the same as the original class of the class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c1) then classOf(m2) = c2). 
 
-* Additionally, if the original class of the method refactoring is the same as the destination class of the rename class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c2) then classOf(m1) = c1).
+* Additionally, if the original class of the method refactoring is the same as the destination class of the class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c2) then classOf(m1) = c1).
 
-# Rename Class/Rename Class
+# Move + Rename Class/Move + Rename Class
 
 ## Conflict Logic
 
 **Naming Conflict:** 
 
-* If the original class names are the same and the new class names differ, and a package contains both of them, then there is a naming conflict.
-* If the original class names are different and the new class names are the same, and a package contains both of them, then there is a naming conflict.
+* If the original classes are the same and the new classes differ, either by name or location, then two conflicting refactorings were performed to the class that result in a naming conflict. (For c1->c2 and c3->c4, if sameClass(c1,c3) & !sameClass(c2,c4), then conflict).
+
+* If the original classes differ but are the same class after the refactorings, then there is a naming conflict. (For c1->c2 and c3->c4, if !sameClass(c1,c3) & sameClass(c2,c4), then conflict).
 
 ## Simplification Logic
 
 **Transitivity**
 
 * If the refactored class is the same as the original class of the other class refactoring, then these are transitive refactoring operations. (For c1->c2 and c3->c4, if equals(c2,c3), then c1->c4).
-
-* If the refactored method signature is the same as the original method signature of the other refactoring, then these are transitive refactoring operations. (For m1->m2 and m3->m4, if equalSignatures(m2,m3) & equalClasses(m2,m3), then m1->m4)
-
 
 # Extract Method/Move+Rename Method
 
@@ -88,21 +86,21 @@
 
 * If the extracted method has the same signature as the refactored method, then this is transitive. (For m1->m2 and s->e, if equalSignature(m1,e) & sameClass(m1,e), then s->m2).
 
-# Extract Method/Rename Class
+# Extract Method/Move + Rename Class
 
 ## Dependence Logic
 
-* If the class of the source method is the same as the class being renamed, then there is ordering dependence.
+* If the class of the source method is the same as the original class in the class refactoring, then there is ordering dependence. (For s->e and c1->c2, if sameClass(classOf(s),c1), then classOf(e) = c2).
 
-* If the class of the extracted method is the same as the class being renamed, then there is ordering dependence. 
+* If the class of the extracted method is the same as the original class in the class refactoring, then there is ordering dependence. (For s->e and c1->c2, if sameClass(classOf(e),c1), then classOf(e) = c2).
 
 ## Simplification Logic
 
 **Combination**
 
-* If the extract method happens after the rename class, update the source method's class to the original class name.
+* If the extract method happens after the rename class, update the source method's class to the original class name. (For s->e and c1->c2, if sameClass(classOf(s),c2), then classOf(s) = c1).
 
-* If the extract method happens before the rename class, update the extracted method's class to the renamed class name. 
+* If the extract method happens before the rename class, update the extracted method's class to the renamed class name. (For s->e and c1->c2, if sameClass(classOf(e),c1), then classOf(e) = c2).
 
 # Extract Method/Extract Method
 
