@@ -1,31 +1,44 @@
-# Rename Method/Rename Method
+# Move + Rename Method/Move + Rename Method
 
 ## Conflict Logic
 
 **Naming Conflict:**
 
-* If the original names are the same and the new names differ, and they are in the same class, then there is a naming conflict.
-* If the original names are different and the new names are the same, and they exist in the same class, then there is a naming conflict.
+* If the original method signatures are the same in the same class and the new signatures are different, then there is a naming conflict. 
+
+* If the original method signatures are different and the new signatures are the same inside of the same class, then there is a naming conflict.
 
 **Accidental Overload Conflict:**
 
-* If the original names are different and the signatures are different, and the new names are the same, then there is accidental overloading.
+* If the original names and signatures are different, and the new names are the same in the same class or classes with an inheritance relationship, then there is accidental overloading.
 
 **Accidental Override Conflict:**
 
-* If a method does not override another method before the refactoring and the names are the same after the refactoring, and their classes are a super/sub class of each other, then this is an accidental override.
+* If the methods originally do not override but override after the refactorings, this can be an accidental override. 
 
-# Rename Class/Rename Method
+## Dependence
 
-## Dependence Logic
-
-* If the original class of the renamed method is the same class as the class being renamed, then there is an ordering dependence. In other words, if className(m1) = className(c1).
+* There can be dependence if one refactoring type is rename method specifically, while the other is move method. In this case, if the original method signatures are the same and in the same class, then there is dependence.
 
 ## Simplification Logic
 
 **Transitivity**
 
-* If the renamed method of one refactoring is the same as the original method of another, then these are transitive refactoring operations.
+* If the refactored method signature is the same as the original method signature of the other refactoring, then these are transitive refactoring operations. (For m1->m2 and m3->m4, if equalSignatures(m2,m3) & equalClasses(m2,m3), then m1->m4)
+
+# Rename Class/Move + Rename Method
+
+## Dependence Logic
+
+* If the original class of the method refactoring is the same as the original class of the rename class refactoring, this is ordering dependence.
+
+## Simplification Logic
+
+**Combination**
+
+* If the original class of the method refactoring is the same as the original class of the rename class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c1) then classOf(m2) = c2). 
+
+* Additionally, if the original class of the method refactoring is the same as the destination class of the rename class refactoring, then the refactorings can be combined. (For m1->m2 and c1->c2, if equalClass(classOf(m1), c2) then classOf(m1) = c1).
 
 # Rename Class/Rename Class
 
@@ -36,25 +49,30 @@
 * If the original class names are the same and the new class names differ, and a package contains both of them, then there is a naming conflict.
 * If the original class names are different and the new class names are the same, and a package contains both of them, then there is a naming conflict.
 
+## Simplification Logic
+
+**Transitivity**
+
+* If the refactored class is the same as the original class of the other class refactoring, then these are transitive refactoring operations. (For c1->c2 and c3->c4, if equals(c2,c3), then c1->c4).
+
+* If the refactored method signature is the same as the original method signature of the other refactoring, then these are transitive refactoring operations. (For m1->m2 and m3->m4, if equalSignatures(m2,m3) & equalClasses(m2,m3), then m1->m4)
 
 
-# Extract Method/Rename Method
+# Extract Method/Move+Rename Method
 
 ## Conflict Logic
 
 **Naming Conflict:**
 
-* If the renamed method and extracted method are in the same class and have the same signature then there is a naming conflict. 
+* If the refactored method and extracted method are in the same class and have the same signature, then there is a naming conflict.
 
 **Accidental Overload Conflict:**
 
-* If the renamed method and extracted method are in the same class and have the same name but have different signatures then there is accidental overloading. 
-
-* If the renamed method and extracted method are in classes that inherit each other and the methods have the same name but different signatures, then there is an accidental inheritance overload conflict. 
+* If the refactored method and extracted method are in the same class, have the same name, but have different signatures, then there is accidental overloading. Additionally, if they have the same name and different signatures in classes that have an inheritance relationship, this is an example of accidental inheritance overloading.
 
 **Accidental Override Conflict:**
 
-* If the renamed method and extracted method are in classes that inherit each other and the methods have the same signature, then there is an accidental override conflict.
+* If the refactored method and extracted method are in classes that inherit each other and the method signatures are the same, then htere is accidental overriding.
  
 ## Dependence Logic
 
@@ -64,11 +82,11 @@
 
 **Combination**
 
-* If the extract method refactoring's source method is the renamed method, we should update the source method's details to contain the original method in the rename method refactoring's information.
+* If the extract method refactoring's source method is the same as the destination method for the method refactoring, they can be combined. (For m1->m2 and s->e, if equalSignatures(m2,s) and sameClass(m2,s), then m1->m2 and m1->e.
 
 **Transitivity** 
 
-* If the extracted method is the method that got renamed, then this is a transitive refactoring.
+* If the extracted method has the same signature as the refactored method, then this is transitive. (For m1->m2 and s->e, if equalSignature(m1,e) & sameClass(m1,e), then s->m2).
 
 # Extract Method/Rename Class
 
