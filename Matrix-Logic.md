@@ -50,6 +50,10 @@
 
 * If the original classes differ but are the same class after the refactorings, then there is a naming conflict. (For c1->c2 and c3->c4, if !sameClass(c1,c3) & sameClass(c2,c4), then conflict).
 
+## Dependence Logic
+
+* If the original class is the same (has the same name and package) and one class refactoring is a rename class and the other is a move class, then there is dependence. 
+
 ## Simplification Logic
 
 **Transitivity**
