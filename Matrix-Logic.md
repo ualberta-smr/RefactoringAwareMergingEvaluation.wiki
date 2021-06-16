@@ -163,3 +163,7 @@
 * If the method is inlined after the class has been refactored, update the original method's class to the original class. (For c1 -> c2 & m1 -> m2, if sameClass(classOf(m1), c2), then classOf(m1) = c1).
 
 * If the method is inlined before the class has been refactored, update the destination method's class to the destination class. (For c1 -> c2 & m1 -> m2, if sameClass(classOf(m2), c1), then classOf(m2) = c2).
+
+# Inline Method/Extract Method
+
+## No conflicts, dependence, or transitivity occur.
