@@ -127,3 +127,23 @@
 **Overlapping Fragments Conflict:**
 
 * If the extract method refactorings have the same source method, we need to check for overlapping code fragments. If any code fragment in one extracted method equals a code fragment in the other, then there are overlapping code fragments and performing both refactorings will result in a conflict. 
+
+# Inline Method/Move + Rename Method
+
+## Conflict Logic
+
+**Naming Conflict:**
+
+* If the original methods are the same, then this has to be a conflict because the same method is being deleted on one branch while being moved or renamed on the other branch. (For m1 inlined to m2 & m3 -> m4, if sameMethod(m1,m3), then conflict).
+
+## Dependence
+
+* If the destination method of the inline method refactoring is moved or renamed by the other branch, then this is a dependence relationship. (For m1 inlined to m2 & m3 -> m4, if sameMethod(m2,m3), then m1 inlined to m3 & m3 -> m4).
+
+## Simplification Logic
+
+**Transitivity**
+
+* If the refactored method signature is the same as the original method signature of the other refactoring, then these are transitive refactoring operations. (For m1->m2 and m3->m4, if equalSignatures(m2,m3) & equalClasses(m2,m3), then m1->m4)
+
+**Combination** 
