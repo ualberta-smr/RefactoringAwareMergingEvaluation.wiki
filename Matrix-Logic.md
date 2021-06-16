@@ -167,3 +167,9 @@
 # Inline Method/Extract Method
 
 ## No conflicts, dependence, or transitivity occur.
+
+# Inline Method/Inline Method
+
+## Dependence
+
+* If the destination method on one branch is the source method on the other, then there is a dependence relationship. (For m1 inlined to m2 & m3 inlined to m4, if sameMethod(m2,m3), then we need to replay m1 inlined to m2 before m3 inlined to m4).
