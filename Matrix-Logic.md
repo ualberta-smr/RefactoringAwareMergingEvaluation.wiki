@@ -149,3 +149,17 @@
 **Combination** 
 
 * If the destination method of the inline method refactoring is renamed, moved, or both, then update the destination method and keep the rename method refactoring. Keep the rename method refactoring because the destination method already exists, it's not a new element that's being created such as in extract method. (For m1 -> m2 & m3 inlined to m4, if sameMethod(m1,m4), then m1 -> m2 & m3 inlined to m2).
+
+# Inline Method/Move + Rename Class
+
+## Dependence Logic
+
+* If the destination method if the inline method refactoring's class is renamed, moved, or both, then there is a dependence relationship. (For m1 inlined to m2 & c1 -> c2, if sameClass(classOf(m2),c1), then m1 in c1 inlined to m2 in c2).
+
+## Simplification Logic
+
+**Combination**
+
+* If the method is inlined after the class has been refactored, update the original method's class to the original class. (For c1 -> c2 & m1 -> m2, if sameClass(classOf(m1), c2), then classOf(m1) = c1).
+
+* If the method is inlined before the class has been refactored, update the destination method's class to the destination class. (For c1 -> c2 & m1 -> m2, if sameClass(classOf(m2), c1), then classOf(m2) = c2).
