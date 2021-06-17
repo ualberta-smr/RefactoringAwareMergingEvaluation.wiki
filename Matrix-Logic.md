@@ -142,10 +142,6 @@
 
 ## Simplification Logic
 
-**Transitivity**
-
-* If the refactored method is inlined, then this is transitive because we can say the original method was inlined to the destination method. (For m1 -> m2 & m3 inlined to m4, if sameMethod(m2,m3), then m1 inlined to m4).
-
 **Combination** 
 
 * If the destination method of the inline method refactoring is renamed, moved, or both, then update the destination method and keep the rename method refactoring. Keep the rename method refactoring because the destination method already exists, it's not a new element that's being created such as in extract method. (For m1 -> m2 & m3 inlined to m4, if sameMethod(m1,m4), then m1 -> m2 & m3 inlined to m2).
