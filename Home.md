@@ -1,1 +1,1 @@
-Welcome to the RefMerge wiki!
+Welcome to the RefactoringAwareMergingEvaluation wiki!
