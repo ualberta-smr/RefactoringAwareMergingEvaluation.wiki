@@ -7,6 +7,8 @@ Follow the same steps for the `refactoringAwareMerging.zip` file.
 
 ## RefactoringAwareMerging Results Dataset (RQ1)
 
+The RefactoringAwareMerging Results dataset contains all of the data collected for RQ1. This contains information such as the number of conflicts reported by each tool, the number of refactorings detected, and the runtime. 
+
 For the results dataset, follow the same steps as above for the `refactoringAwareMerging_results.zip` file. Use 
 `stats/evaluation_data_plotter.py` to obtain the plots used in the paper "A Systematic Comparison of Two Refactoring-aware Merging Techniques" (http://arxiv.org/abs/2112.10370). 
 
