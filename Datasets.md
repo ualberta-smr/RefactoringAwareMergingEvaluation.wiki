@@ -5,7 +5,7 @@ Finally, use the command `mysql -u username -p intelliMerge_data1 < intelliMerge
 
 Follow the same steps for the `refactoringAwareMerging.zip` file.
 
-## Results Dataset
+## RefactoringAwareMerging Results Dataset (RQ1)
 
 For the results dataset, follow the same steps as above for the `refactoringAwareMerging_results.zip` file. Use 
 `stats/evaluation_data_plotter.py` to obtain the plots used in the paper "A Systematic Comparison of Two Refactoring-aware Merging Techniques" (http://arxiv.org/abs/2112.10370). 
